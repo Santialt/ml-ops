@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 
 import { healthRouter } from "./modules/health/health.routes.js";
+import { marginRouter } from "./modules/margin/margin.routes.js";
 import { productsRouter } from "./modules/products/products.routes.js";
 import { suppliersRouter } from "./modules/suppliers/suppliers.routes.js";
 
@@ -12,6 +13,7 @@ export function createApp() {
   app.use(express.json());
 
   app.use("/api/health", healthRouter);
+  app.use("/api/margin", marginRouter);
   app.use("/api/suppliers", suppliersRouter);
   app.use("/api/products", productsRouter);
 
